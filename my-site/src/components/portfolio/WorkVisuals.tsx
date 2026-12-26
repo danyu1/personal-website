@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import type { Visual } from "./work-data";
 import lightingStyle from "./lighting-analysis.module.css";
+import benchCaptures from "./tof-bench-captures.json";
 
 const palette = ["#70c3d4", "#e7ac62", "#b3a1e8", "#e68bb2"];
 const categories = ["AA", "AB", "BA", "BB"];
@@ -49,9 +50,8 @@ const nfl=[{src:img("nfl-test-evaluation"),caption:"Held-out ROC and logistic co
 type ToFSample={sensor:string;depths:(number|null)[];fit:number[];rmse:number;mean:number;validCount:number};
 type ToFData={source:string;samples:ToFSample[]};
 function ToFVisual(){
- const [data,setData]=useState<ToFData|null>(null),[failed,setFailed]=useState(false),[sensor,setSensor]=useState(0),[angle,setAngle]=useState(30),[mode,setMode]=useState("Plane fit");
- useEffect(()=>{let active=true;fetch("/data/portfolio/tof-local-review.json").then(r=>{if(!r.ok)throw Error("Not available");return r.json()}).then(d=>{if(active)setData(d)}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[]);
- if(!data)return <Box label="SPAD sensor geometry · method overview">{failed?<><svg viewBox="0 0 500 235" role="img" aria-label="Schematic of an eight by eight time-of-flight sensor grid and surface plane estimation, no measured data"><g transform="translate(24 25)">{Array.from({length:64},(_,i)=><rect key={i} x={(i%8)*20} y={Math.floor(i/8)*20} width="16" height="16" rx="2" fill="#293c46" stroke="#8bb5c7" strokeWidth=".8"/>)}<text x="0" y="184" fill="#b2cbd5" fontSize="12">8 × 8 sensor geometry</text></g><path d="M205 100h45m-9 -6 9 6 -9 6" stroke="#a1cce0" strokeWidth="2" fill="none"/><g transform="translate(268 35)"><polygon points="0,85 92,25 190,72 98,132" fill="#8dc4da25" stroke="#a1cce0" strokeWidth="1.5"/>{[.25,.5,.75].map(t=><g key={t}><line x1={92*t} y1={85-60*t} x2={98+92*t} y2={132-60*t} stroke="#8dc4da60"/><line x1={98*t} y1={85+47*t} x2={92+98*t} y2={25+47*t} stroke="#8dc4da60"/></g>)}<text x="6" y="164" fill="#b2cbd5" fontSize="12">Surface plane estimation</text></g></svg><div className="evidence-controls"><p className="evidence-small">Method schematic only: valid depth zones → least-squares plane fit → residual analysis. Actual bench captures are withheld pending publication clearance.</p></div></>:<div className="evidence-controls"><p className="evidence-small">Loading sensor visual…</p></div>}</Box>;
+ const data:ToFData=benchCaptures;
+ const [sensor,setSensor]=useState(0),[angle,setAngle]=useState(30),[mode,setMode]=useState("Plane fit");
  const sample=data.samples[sensor], [a,b,c]=sample.fit, rad=angle*Math.PI/180;
  const points=sample.depths.flatMap((z,i)=>z===null?[]:[{i,x:i%8-3.5,y:Math.floor(i/8)-3.5,z}]);
  const fit=(x:number,y:number)=>a*x+b*y+c;
@@ -62,11 +62,11 @@ function ToFVisual(){
  const corners=corners3d.map(([x,y])=>project(x,y,fit(x,y)).join(",")).join(" ");
  const color=(r:number)=>r>=0?`rgba(229,166,101,${.35+.65*Math.abs(r)/maxRes})`:`rgba(114,195,222,${.35+.65*Math.abs(r)/maxRes})`;
  const min=Math.min(...points.map(p=>p.z)),max=Math.max(...points.map(p=>p.z));
- return <Box label="Original SPAD bench capture · private local review">
+ return <Box label="Original SPAD bench capture">
  <div className="evidence-controls"><div className="control-row">{data.samples.map((s,i)=><Chip key={s.sensor} active={sensor===i} onClick={()=>setSensor(i)}>{s.sensor}</Chip>)}</div><div className="control-row">{["Plane fit","Depth grid","Residuals"].map(m=><Chip key={m} active={mode===m} onClick={()=>setMode(m)}>{m}</Chip>)}</div></div>
  {mode==="Plane fit"?<svg viewBox="0 0 500 280" role="img" aria-label="Original background-surface depth measurements with fitted coordinate-grid plane"><polygon points={corners} fill="#8dc4da25" stroke="#a1cce0" strokeWidth="1.5"/>{[-3.5,-1.75,0,1.75,3.5].map((x,i)=>{const [x1,y1]=project(x,-3.8,fit(x,-3.8)),[x2,y2]=project(x,3.8,fit(x,3.8));return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#8dc4da50"/>})}{points.map((p,i)=>{const [x,y]=project(p.x,p.y,p.z),[fx,fy]=project(p.x,p.y,fit(p.x,p.y));return <g key={p.i}><line x1={x} y1={y} x2={fx} y2={fy} stroke={color(residuals[i])} strokeWidth="1.2"/><circle cx={x} cy={y} r="3.8" fill={color(residuals[i])} stroke="#e4edf2" strokeWidth=".5"><title>{`Row ${Math.floor(p.i/8)+1}, column ${p.i%8+1}: ${p.z} mm; residual ${residuals[i].toFixed(1)} mm`}</title></circle></g>})}<text x="20" y="266" className="chart-label">Sensor-grid row/column indices · depth (mm)</text></svg>:<div className="tof-grid" role="img" aria-label={mode==="Depth grid"?"Original measured depths in millimeters; missing zones left blank":"Measured minus fitted depth in millimeters; missing zones left blank"}>{sample.depths.map((z,i)=>{const v=z===null?null:mode==="Depth grid"?z:z-fit(i%8-3.5,Math.floor(i/8)-3.5);return <div key={i} style={{background:v===null?"#242a30":mode==="Depth grid"?`rgba(98,180,210,${.16+.64*(v-min)/(max-min||1)})`:color(v),opacity:v===null?.65:1}} title={v===null?"No valid return":`Row ${Math.floor(i/8)+1}, column ${i%8+1}: ${v.toFixed(1)} mm`}>{v===null?"—":Math.round(v)}</div>})}</div>}
  <div className="evidence-controls">{mode==="Plane fit"&&<Slider label="Rotation °" value={angle} min={0} max={360} onChange={setAngle}/>}<div className="timing-row"><span>Valid zones <strong>{sample.validCount}/64</strong></span><span>Depth residual RMSE <strong>{sample.rmse.toFixed(1)} mm</strong></span></div><span className="evidence-small">No-palm baseline capture. Missing or invalid zones remain blank. The fitted depth plane uses least squares over grid indices and is not calibrated 3D geometry or a palm-recognition performance metric.</span></div>
- <span className="data-source">{data.source} · Not cleared for public release</span></Box>
+ <span className="data-source">{data.source} · Selected recorded frames</span></Box>
 }
 type LuminanceSummary={pixels:number;mean:number;std:number;p05:number;p50:number;p95:number;ratio:number;cv:number;profile:number[];histogram:number[]};
 type LightingData={source:string;imageSha256:string;shape:[number,number];roi:{origin:number[];length:number[];width:number[]};histogramBinWidth:number;globalSummary:LuminanceSummary;transects:LuminanceSummary[]};

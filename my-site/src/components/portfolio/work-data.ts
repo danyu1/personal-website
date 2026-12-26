@@ -24,9 +24,9 @@ export const works: Work[] = [
   {
     id:"popid",title:"Depth sensing and fitted-plane geometry",subtitle:"PopID / PayPal · Machine Learning Engineering",category:"Vision",role:"Internship · Recognition algorithms",year:"2026",visual:"tof",
     headline:"Fitted-plane geometry and pose estimation using an 8 × 8 time-of-flight sensor.",
-    detail:["Prototyped an 8×8 time-of-flight pipeline to estimate surface pose and range. Explored fitted planes and sparse depth visualization.","Original no-palm baseline sensor captures from my SPAD testing workspace are presented in private local review only. Human biometric recordings, employer code and internal recognition results are excluded."],
+    detail:["Prototyped an 8×8 time-of-flight pipeline to estimate surface pose and range. Explored fitted planes and sparse depth visualization.","Three original no-palm baseline sensor captures from my SPAD testing workspace are shown below. Human biometric recordings, employer code and internal recognition results are excluded."],
     stack:["Python","3D geometry","Time of flight","Computer vision"],metrics:[{value:"8 × 8",label:"sensor grid"},{value:"64",label:"potential depth zones"}],
-    evidence:"Original June 2026 no-palm test captures in the private local review; each valid zone is an actual recorded depth, without any synthetic fill. Not cleared for public release."
+    evidence:"Original June 2026 no-palm test captures, with 47, 47 and 51 valid zones across three frames. Each valid zone is an actual recorded depth, without synthetic fill."
   },
   {
     id:"skinio",title:"Image quality for mobile skin imaging",subtitle:"SkinIO · Machine Learning Research",category:"Vision",role:"Research internship · Computer vision",year:"2026–Present",visual:"lighting",
