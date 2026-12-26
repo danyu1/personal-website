@@ -1,0 +1,11 @@
+echo one; echo two
+one
+two
+echo first > result.txt
+echo second >+ result.txt
+cat result.txt
+second
+first
+echo overwrite > result.txt
+An error has occurred
+exit

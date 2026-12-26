@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private non-personal sensor data: local review only, not cleared for publication.
+/public/data/portfolio/tof-local-review.json

@@ -1,0 +1,139 @@
+{
+  "source": "https://github.com/danyu1/FlightPhase/blob/e874966f43a1f38a9d97774020b04047e4852211/summary_metrics.csv",
+  "groups": [
+    {
+      "group": "Jumps and vault",
+      "unit": "m",
+      "events": [
+        {
+          "event": "High Jump",
+          "men": 0.06064976006746292,
+          "women": 0.05448213219642639
+        },
+        {
+          "event": "Long Jump",
+          "men": 0.24864713847637177,
+          "women": 0.21236364543437958
+        },
+        {
+          "event": "Triple Jump",
+          "men": 0.5110786557197571,
+          "women": 0.4047755300998688
+        },
+        {
+          "event": "Pole Vault",
+          "men": 0.19230999052524567,
+          "women": 0.1689523458480835
+        }
+      ]
+    },
+    {
+      "group": "Sprints and hurdles",
+      "unit": "s",
+      "events": [
+        {
+          "event": "100 Meters",
+          "men": 0.2638219892978668,
+          "women": 0.3253289461135864
+        },
+        {
+          "event": "200 Meters",
+          "men": 0.5029069781303406,
+          "women": 0.6653288006782532
+        },
+        {
+          "event": "400 Meters",
+          "men": 1.2233144044876099,
+          "women": 1.866216778755188
+        },
+        {
+          "event": "60 Meters",
+          "men": 0.14380648732185364,
+          "women": 0.2113550305366516
+        },
+        {
+          "event": "110 Hurdles",
+          "men": 0.5341521501541138,
+          "women": null
+        },
+        {
+          "event": "100 Hurdles",
+          "men": null,
+          "women": 0.614103376865387
+        },
+        {
+          "event": "400 Hurdles",
+          "men": 1.908664584159851,
+          "women": 2.4331748485565186
+        }
+      ]
+    },
+    {
+      "group": "Throws",
+      "unit": "m",
+      "events": [
+        {
+          "event": "Discus",
+          "men": 2.407289981842041,
+          "women": 2.7607924938201904
+        },
+        {
+          "event": "Hammer",
+          "men": 2.897773504257202,
+          "women": 2.840592861175537
+        },
+        {
+          "event": "Javelin",
+          "men": 3.4011998176574707,
+          "women": 2.635310411453247
+        },
+        {
+          "event": "Shot Put",
+          "men": 0.6766765713691711,
+          "women": 0.599129855632782
+        },
+        {
+          "event": "Weight Throw",
+          "men": 0.9393377304077148,
+          "women": 0.9929988384246826
+        }
+      ]
+    },
+    {
+      "group": "Distance running",
+      "unit": "s",
+      "events": [
+        {
+          "event": "800 Meters",
+          "men": 4.120453357696533,
+          "women": 6.053335189819336
+        },
+        {
+          "event": "1500 Meters",
+          "men": 8.234711647033691,
+          "women": 12.689449310302734
+        },
+        {
+          "event": "3000 Meters",
+          "men": 28.482040405273438,
+          "women": 39.189727783203125
+        },
+        {
+          "event": "5000 Meters",
+          "men": 48.678897857666016,
+          "women": 69.81468200683594
+        },
+        {
+          "event": "10,000 Meters",
+          "men": 104.606201171875,
+          "women": 156.35008239746094
+        },
+        {
+          "event": "Mile",
+          "men": 7.79336404800415,
+          "women": 15.464864730834961
+        }
+      ]
+    }
+  ]
+}

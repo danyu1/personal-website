@@ -1,0 +1,7 @@
+my_init(4096): success
+smalloc(128): success=1, offset=24, hops=0
+smalloc(256): success=1, offset=176, hops=0
+sfree(first allocation)
+smalloc(64): success=1, offset=24, hops=0
+sfree(remaining allocations)
+smalloc(4000): success=1, offset=24, hops=0

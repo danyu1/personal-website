@@ -15,8 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Danny A. Hernandez - Personal Website",
-  description: "Welcome, this is my personal website!",
+  metadataBase: new URL("https://danny-hernandez.vercel.app"),
+  title: "Danny Hernandez — Scientific ML & Research Engineering",
+  description: "Danny Hernandez’s UChicago computer science portfolio: scientific machine learning, numerical simulation, computer vision, and original project work samples.",
 };
 
 export default function RootLayout({

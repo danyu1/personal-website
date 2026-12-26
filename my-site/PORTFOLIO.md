@@ -1,0 +1,22 @@
+# Portfolio maintenance
+
+Minimal dark portfolio design built around original artifacts and openly sourced, independent method demonstrations. Do not fabricate project results, placeholder numbers, or company outputs.
+
+- Climate: existing public `public/data/latent_pca.json` (exploratory balanced 756-point dataset); actual points with normalized axes and category controls. Not final published frequencies.
+- Volume renderer: actual nine-view C output from December 2026 SciVis project using course-provided teddy CT volume, converted to WebP. Serial and separate seven-thread hand workload are measured results. No course source or raw scan included.
+- PopID / PayPal: private local review only uses actual no-palm SPAD bench captures (June 2026). Invalid zones are not imputed. Fit depth over sensor-grid indices, not calibrated 3D geometry or a biometric result. The local JSON is intentionally ignored by Git and must not be published without clearance. Missing asset has an explicit no-data fallback; no external dataset is substituted.
+- SkinIO: personally captured, metadata-stripped forearm photo. Manually annotated interior ROI and six selectable transverse transects; quantitative histograms and profiles computed from rendered pixels, not a proprietary model evaluation. ROI 73,300 pixels, luminance CV 35.5%, P95/P05 3.56×. No clinical thresholds, patient data or employer performance claims.
+- XLab and Oracle Trading: public-safe summaries only; detailed findings private. Oracle organization website https://oracletrading.org/; $100K to $220K club AUM is Daniel’s reported update, not independently verified or investment performance. Delayed public dashboard on Dec 18 reported $164,306.44; verify AUM scope/date before public release.
+- Prior Systems: existing public screenshots and original case-study route.
+- FlightPhase: recorded validation data from https://github.com/danyu1/FlightPhase/blob/e874966f43a1f38a9d97774020b04047e4852211/summary_metrics.csv. JSON preserves per-event values/nulls and groups by units.
+- Git: original README screenshots from https://github.com/danyu1/GitFinalAssignment/tree/9ec1f1222e6bc1bd7edfeeb855173c0344dae07b, cropped to omit local paths and converted to WebP.
+- Systems projects: actual fixed-input reruns of public original implementations https://github.com/danyu1/Simple-Malloc/tree/bc789f344c23ec4f857b23258378317a9a4c5cb1 and https://github.com/danyu1/My-Shell/tree/3782a43646155f0af08c856d7cbb719b1f6fd706. Outputs are static transcripts.
+- NFL: original embedded course-notebook figures on real nflverse data, converted to WebP. Classification AUC values are measured; no notebook solution or row-level data included.
+- Bridgewater: confirmed public Metaculus account danielhernandez, profile 287476. Official leaderboard https://www.metaculus.com/bridgewater/leaderboards/ and track record https://www.metaculus.com/accounts/profile/287476/track-record/ checked Dec 25, 2026. 67th of 1,350+ undergraduate competitors, top 5% (approximately 95th percentile); 124th open. Metaculus reports 7,000+ global participants, 700+ schools and 93 countries (https://www.linkedin.com/posts/metaculus_bridgewater-x-metaculus-2026-activity-7440781754489143296-9JEk and https://www.linkedin.com/posts/metaculus_were-not-playing-favorites-but-the-data-activity-7452086761100554241-UB6Y). Overall participants are not the scored open denominator.
+- Brand identifiers: marks from existing portfolio (including PayPal), official SkinIO favicon and Bridgewater footer mark. Dark-friendly copies remove background and trim negative space, with contrast adaptation; untouched originals remain. Marks identify organizations, not endorsement; review brand policy before publication.
+
+Run from `my-site`: `npm ci`, `npm run dev`, `npm run build`. Next.js 15.5.31 with the Dec 15, 2026 security update.
+
+Twelve selected actual 2026 Bridgewater questions are stored in `metaculus-peer-scores.json`; each matched the official tournament label on its public question page. Exact signed peer scores and coverage from https://www.metaculus.com/contributions/peer/287476/?duration=1&year=2026. This is a selected positive/negative subset, not exhaustive and not leaderboard points. Coverage is the fraction of time a prediction was standing, weighted by the scoring procedure.
+
+- Athlete headshot: provided directly by Daniel Hernandez on December 25, 2026 for the Track & Field section; re-encoded without metadata. Profile links point to his verified Athletic.net athlete record and official UChicago roster.

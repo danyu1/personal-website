@@ -22,7 +22,7 @@ export default function PriorSystemsShowcase() {
   const [activeTab, setActiveTab] = useState('overview')
 
   return (
-    <section className="mx-auto max-w-[1700px] px-20 lg:px-32 py-10">
+    <section className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-16 py-10">
       {/* Hero */}
       <div className="mb-10">
         <div className="flex items-center gap-2 mb-3">
@@ -93,7 +93,7 @@ export default function PriorSystemsShowcase() {
         </div>
 
         {/* Tab Content */}
-        <div className="border border-white/10 bg-white/[0.02] p-6 lg:p-8">
+        <div className="border border-white/10 bg-white/[0.02] p-4 sm:p-6 lg:p-8">
           {activeTab === 'overview' && <OverviewTab />}
           {activeTab === 'features' && <FeaturesTab />}
           {activeTab === 'tech' && <TechStackTab />}
@@ -208,7 +208,7 @@ function TechStackTab() {
       title: 'Frontend',
       color: 'blue',
       technologies: [
-        { name: 'Next.js 16', description: 'App Router with React 18' },
+        { name: 'Next.js', description: 'App Router with React' },
         { name: 'TypeScript', description: 'Strict type safety, 8K+ lines' },
         { name: 'Chart.js', description: 'Data visualization' },
         { name: 'Tailwind CSS', description: 'Responsive UI styling' },

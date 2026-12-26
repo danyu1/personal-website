@@ -1,0 +1,91 @@
+{
+  "source": "https://www.metaculus.com/contributions/peer/287476/?duration=1&year=2026",
+  "checked": "2026-12-25",
+  "scope": "Selected 2026 Bridgewater tournament question peer scores and coverage, not leaderboard total; selected positive and negative examples, not exhaustive",
+  "records": [
+    {
+      "label": "US electricity inflation",
+      "question": "US electricity inflation, February 2026",
+      "score": 118.309,
+      "coverage": 98.5,
+      "url": "https://www.metaculus.com/questions/40935/"
+    },
+    {
+      "label": "US goods exports",
+      "question": "US goods exports, December 2025",
+      "score": 115.912,
+      "coverage": 94.8,
+      "url": "https://www.metaculus.com/questions/41603/"
+    },
+    {
+      "label": "US manufacturing spending",
+      "question": "US manufacturing construction spending, December 2025",
+      "score": 70.439,
+      "coverage": 97.9,
+      "url": "https://www.metaculus.com/questions/41697/"
+    },
+    {
+      "label": "AI weight in S&P 500",
+      "question": "AI companies' weight in S&P 500, February 27",
+      "score": 55.532,
+      "coverage": 95.0,
+      "url": "https://www.metaculus.com/questions/41341/"
+    },
+    {
+      "label": "OpenAI API pricing",
+      "question": "OpenAI API token prices before March 14",
+      "score": 43.045,
+      "coverage": 98.7,
+      "url": "https://www.metaculus.com/questions/41336/"
+    },
+    {
+      "label": "NVIDIA guidance",
+      "question": "NVIDIA revenue guidance beat",
+      "score": 38.984,
+      "coverage": 99.5,
+      "url": "https://www.metaculus.com/questions/40851/"
+    },
+    {
+      "label": "Big Tech capex",
+      "question": "Microsoft, Alphabet and Amazon combined Q4 2025 capex",
+      "score": 32.46,
+      "coverage": 93.1,
+      "url": "https://www.metaculus.com/questions/41333/"
+    },
+    {
+      "label": "ASML China sales share",
+      "question": "ASML China share of Q4 2025 net system sales",
+      "score": 30.781,
+      "coverage": 88.9,
+      "url": "https://www.metaculus.com/questions/41309/"
+    },
+    {
+      "label": "Supreme Court timing",
+      "question": "Supreme Court tariff decision timing",
+      "score": -10.812,
+      "coverage": 66.1,
+      "url": "https://www.metaculus.com/questions/41934/"
+    },
+    {
+      "label": "Magnificent Seven market cap",
+      "question": "Magnificent Seven market cap, March 13",
+      "score": -11.225,
+      "coverage": 98.1,
+      "url": "https://www.metaculus.com/questions/40746/"
+    },
+    {
+      "label": "US core CPI",
+      "question": "US core CPI, February 2026",
+      "score": -58.486,
+      "coverage": 95.0,
+      "url": "https://www.metaculus.com/questions/41681/"
+    },
+    {
+      "label": "Brent–WTI spread",
+      "question": "Brent–WTI spread, March 4",
+      "score": -71.232,
+      "coverage": 98.1,
+      "url": "https://www.metaculus.com/questions/41689/"
+    }
+  ]
+}
