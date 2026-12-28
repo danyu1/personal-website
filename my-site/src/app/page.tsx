@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Github, Mail, Menu, X, ChevronDown } from "lucide-react";
 import WorkVisual from "@/components/portfolio/WorkVisuals";
+import ArchitectureDiagram from "@/components/portfolio/ArchitectureDiagram";
 import { works, type Work, type Category } from "@/components/portfolio/work-data";
 
 const filters = ["All", "Research", "Vision", "Systems", "Data"] as const;
@@ -56,6 +57,7 @@ function WorkCard({work}:{work:Work}){
     {work.links&&<div className="work-links">{work.links.map(l=><ExternalLink key={l.href} href={l.href}>{l.label}</ExternalLink>)}</div>}
    </div>
    {work.visual!=="none"&&<div className="work-evidence"><WorkVisual kind={work.visual}/>{work.evidence&&<p className="evidence-note">{work.evidence}</p>}</div>}
+   <ArchitectureDiagram id={work.id}/>
  </article>;
 }
 export default function Portfolio(){

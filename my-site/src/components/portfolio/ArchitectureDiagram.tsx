@@ -1,0 +1,25 @@
+import Image from "next/image";
+import styles from "./architecture-diagram.module.css";
+
+type Figure={title:string;kind:string;height:number;alt:string;caption:string;source?:{label:string;href:string}};
+const figures:Record<string,Figure>={
+ climate:{title:"Conditional variational autoencoder",kind:"Model architecture",height:400,alt:"Residual CVAE: 75-variable current state enters six-layer residual encoder, produces a 32-dimensional Gaussian latent. Current 50-dimensional streamfunction separately bypasses encoder and is concatenated with sampled latent to form 82-dimensional decoder input. Six-layer residual decoder predicts next 75-variable state, one simulated day ahead. Training combines Huber and KL loss.",caption:"Published architecture. Encoder and decoder each use six fully connected layers of width 1024, ReLU and identity skips. Only the current streamfunction conditions the decoder; the idealized Holton-Mass emulator is not an operational weather forecast.",source:{label:"Paper, section 2.2",href:"https://arxiv.org/html/2610.02069#S2.SS2"}},
+ combine:{title:"NFL combine classification workflow",kind:"Model comparison",height:440,alt:"Year-based split of 5,340 athletes into 4,499 development records and 841 untouched 2022–2025 test records. Median-imputed scaled numeric features and one-hot position feed logistic regression, decision tree, and 200-tree random forest. Four time-ordered validation folds tune models, then refitted models evaluate on holdout. Logistic AUC 0.608, forest AUC 0.651.",caption:"Preprocessing fitted within each temporal validation fold; logistic regression was selected by chronological validation. The forest scored higher on the untouched holdout, which was not used for model selection. Prior/position-only baselines and PCA comparisons were separate."},
+ flightphase:{title:"Hierarchical recurrent forecasting",kind:"Model architecture",height:420,alt:"Within each season, a shared LSTM encodes 32 marks with value, day gap and wind. Concatenate indoor or outdoor label embeddings; another LSTM encodes up to four seasons. Event-specific heads predict standardized peaks, then transform into meters or seconds.",caption:"Intended prototype architecture for next comparable-season best, not next-meet forecasting. Results shown above are archived development validation, not independent test evidence.",source:{label:"FlightPhase repository",href:"https://github.com/danyu1/FlightPhase"}},
+ skinio:{title:"Localized image-quality feedback",kind:"Evaluation workflow",height:415,alt:"Mobile capture feeds two parallel assessments: a vision-language quality-feedback path and a manual ROI plus linear luminance baseline with six strips and 12 bins per strip. Evaluation compares localization and usefulness. Actual relative luminance profile rises from about 10.5% to 28.8% with measured P95/P05 ratio 3.56 and CV 35.5%.",caption:"High-level evaluation workflow alongside actual measured luminance from the public personal example. No proprietary VLM internals, model performance or patient data."},
+ popid:{title:"Sparse depth sensing and surface fit",kind:"Measured geometry pipeline",height:425,alt:"Public original no-palm SPAD frame with 47 valid measured depths out of 64 zones; fitted least-squares plane using grid indices and residuals with RMSE 517.2 mm. Missing depths are not filled.",caption:"Frame 1 from the already-cleared no-palm sensor captures. The plane is fitted in sensor-grid indices, not calibrated world geometry or a palm-recognition accuracy result."},
+ xlab:{title:"Geospatial computer vision",kind:"Research workflow",height:350,alt:"Multispectral optical and SAR radar observations converge into geospatial preprocessing, representation learning, and labeled validation of infrastructure detections. No detailed model internals or imagery.",caption:"Public conceptual workflow. Detailed architecture, imagery, and findings are not disclosed."}
+};
+
+export default function ArchitectureDiagram({id}:{id:string}){
+ const figure=figures[id];if(!figure)return null;
+ const src=`/images/portfolio/architecture/${id}.svg`;
+ return <figure className={styles.figure} aria-labelledby={`architecture-${id}`}>
+ <header className={styles.header}><div><span className={styles.kind}>{figure.kind}</span><h4 id={`architecture-${id}`}>{figure.title}</h4></div><a className={styles.expand} href={src} target="_blank" rel="noreferrer" aria-label={`Open full-resolution ${figure.title} figure`}>View full SVG ↗</a></header>
+ <div className={styles.scrollHint}>Swipe to explore the full-width figure →</div>
+ <div className={styles.imageViewport} role="region" aria-label={`Scrollable ${figure.title} scientific figure`} tabIndex={0}>
+  <Image className={styles.image} src={src} alt={figure.alt} width={1200} height={figure.height} unoptimized loading="lazy"/>
+ </div>
+ <figcaption>{figure.caption}{figure.source&&<> <a href={figure.source.href} target="_blank" rel="noreferrer">{figure.source.label} ↗</a></>}</figcaption>
+ </figure>;
+}

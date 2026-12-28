@@ -1,0 +1,14 @@
+.figure{grid-column:1/-1;margin:0;min-width:0;color:#e5e9ec;background:#191c1f;border:1px solid #3a4045;border-radius:4px;overflow:hidden}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px 12px;border-bottom:1px solid #383e43}
+.header>div{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.kind{color:#a1c7d8;font-size:10px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;white-space:nowrap}
+.header h4{margin:0;font-size:15px;line-height:1.3;letter-spacing:-.015em;font-weight:630;color:#f0f2f4}
+.expand{margin-left:auto;flex-shrink:0;color:#b2d8e7;font-size:11.5px;text-decoration:underline;text-underline-offset:2px}
+.imageViewport{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#526675 #191c1f;scrollbar-width:thin}
+.image{width:100%;height:auto;display:block;min-width:780px}
+.scrollHint{display:none}
+.figure figcaption{margin:0;border-top:1px solid #363d42;font-size:11.5px;line-height:1.55;color:#b3bcc3;padding:10px 16px}
+.figure figcaption a{color:#b2d8e7;text-decoration:underline;text-underline-offset:2px}
+.figure a:focus-visible,.imageViewport:focus-visible{outline:2px solid #b2d8e7;outline-offset:-2px}
+@media(max-width:850px){.scrollHint{display:block;color:#b3bcc3;font-size:11px;padding:6px 12px 0}.image{min-width:900px}}
+@media(max-width:730px){.header{padding:10px 12px}.header>div{gap:4px;display:grid}.kind{font-size:10px}.header h4{font-size:15px}.expand{font-size:11px;max-width:80px;text-align:right}.figure figcaption{padding:10px 12px;font-size:12px}}

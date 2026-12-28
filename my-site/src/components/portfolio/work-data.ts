@@ -50,7 +50,7 @@ export const works: Work[] = [
   {
     id:"flightphase",title:"FlightPhase: athlete performance forecasting",subtitle:"Independent project",category:"Data",role:"Machine learning project",year:"2025",visual:"forecast",
     headline:"From NCAA results and structured athlete histories to season-level performance forecasts.",
-    detail:["Built a pipeline for NCAA track and field result collection, preprocessing and hierarchical LSTM forecasting with leakage-aware evaluation and diagnostics.","The table shows committed per-event validation mean absolute errors; seconds and meters are intentionally separated."],
+    detail:["Built a pipeline for NCAA track and field result collection, preprocessing and a hierarchical LSTM prototype for forecasting the next comparable-season best.","The table shows archived development validation mean absolute errors by event, grouped by meters and seconds; no independent test or comparison to previous season best is shown."],
     stack:["Python","PyTorch","LSTM","pandas"],links:[{label:"Source code",href:"https://github.com/danyu1/FlightPhase"}],evidence:"Recorded validation metrics from the public repository."
   },
   {
