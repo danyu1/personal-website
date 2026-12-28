@@ -80,7 +80,7 @@ export default function Portfolio(){
         <p className="hero-secondary">Currently doing machine learning research at SkinIO. I’m also a varsity triple jumper at UChicago.</p>
         <div className="hero-actions"><a className="primary-action" href="#work">Selected work <ArrowRight size={16}/></a><ExternalLink href="https://doi.org/10.1029/2026JH001387">Published paper</ExternalLink><ExternalLink href="https://github.com/danyu1"><Github size={16}/> GitHub</ExternalLink></div>
       </div>
-      <div className="hero-portrait"><Image src="/images/portfolio/portrait.webp" fill priority sizes="(max-width: 760px) 160px, 220px" alt="Portrait of Danny Hernandez" style={{objectFit:"cover",objectPosition:"center 23%"}}/></div>
+      <div className="hero-portrait"><Image src="/images/portfolio/portrait-dec2026.webp" fill priority sizes="(max-width: 760px) 160px, 220px" alt="Portrait of Danny Hernandez" style={{objectFit:"cover",objectPosition:"center"}}/></div>
    </section>
    <section id="work" className="site-shell portfolio-section">
     <Heading title="Selected work" description="Research, engineering, and projects from my time at UChicago."/>
